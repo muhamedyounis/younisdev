@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { GitBranch, Star } from 'lucide-react';
 import ExternalLinkIcon from '../common/ExternalLinkIcon.jsx';
 import ImageWithFallback from '../common/ImageWithFallback.jsx';
 import TagList from '../common/TagList.jsx';
@@ -23,7 +22,7 @@ function ProjectCard({ project, showImage = false }) {
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="meta">
-            {project.year} · {project.category}
+            {[project.year, project.category].filter(Boolean).join(' · ')}
           </p>
           <h3>
             <Link to={`/projects/${project.slug}`} className="group-title">
@@ -32,17 +31,9 @@ function ProjectCard({ project, showImage = false }) {
             </Link>
           </h3>
         </div>
-        <div className="flex shrink-0 gap-2 text-muted" aria-hidden="true">
-          {project.repositoryUrl && <GitBranch size={18} />}
-        </div>
       </div>
-      <p className="mt-3 text-sm leading-relaxed text-secondary">{project.summary}</p>
-      {project.stars && (
-        <p className="mt-4 inline-flex items-center gap-1 text-xs text-muted">
-          <Star size={13} aria-hidden="true" /> {project.stars}
-        </p>
-      )}
-      <TagList tags={project.stack?.slice(0, 4)} className="mt-4" />
+      <p className="project-card-summary mt-3 text-sm leading-relaxed text-secondary">{project.summary}</p>
+      <TagList tags={project.stack?.slice(0, 4)} className="mt-auto pt-4" />
     </article>
   );
 }

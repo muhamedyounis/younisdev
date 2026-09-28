@@ -15,7 +15,7 @@ function Sidebar({ profile, navItems, activeSection }) {
           <p className="tagline">{profile.tagline}</p>
         </a>
         <SectionNav items={navItems} activeSection={activeSection} />
-        <a className="secondary-link mt-8 inline-flex" href={profile.resumeUrl} target="_blank" rel="noreferrer">
+        <a className="secondary-link mt-8 inline-flex" href={profile.resumeUrl} target="_blank" rel="noopener noreferrer">
           View CV
         </a>
       </div>

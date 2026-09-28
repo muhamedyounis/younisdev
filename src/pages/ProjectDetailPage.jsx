@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, GitBranch } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { getProjectBySlug, getProjectNeighbors } from '../data/projects.js';
 import ExternalLinkIcon from '../components/common/ExternalLinkIcon.jsx';
 import ImageWithFallback from '../components/common/ImageWithFallback.jsx';
@@ -8,6 +8,7 @@ import Footer from '../components/layout/Footer.jsx';
 import PageTitle from '../components/layout/PageTitle.jsx';
 import ProjectGallery from '../components/projects/ProjectGallery.jsx';
 import ProjectNavigation from '../components/projects/ProjectNavigation.jsx';
+import ProjectDetailSection from '../components/projects/ProjectDetailSection.jsx';
 
 function ProjectNotFound() {
   return (
@@ -34,14 +35,12 @@ function ProjectDetailPage() {
   const { previous, next } = getProjectNeighbors(project.slug);
   const details = [
     ['Role', project.role],
-    ['Timeline', project.duration],
     ['Client', project.client],
-    ['Status', project.status],
-  ];
+  ].filter(([, value]) => value);
 
   return (
     <>
-      <PageTitle title={project.title} />
+      <PageTitle title={project.title} description={`${project.summary} Role: ${project.role}.`} />
       <main id="main-content" className="page-shell detail-page">
         <Link to="/projects" className="back-link">
           <ArrowLeft size={18} aria-hidden="true" /> Back to projects
@@ -49,22 +48,31 @@ function ProjectDetailPage() {
 
         <header className="detail-hero">
           <p className="meta">
-            {project.year} · {project.category}
+            {[project.year, project.category].filter(Boolean).join(' · ')}
           </p>
           <h1>{project.title}</h1>
           <p>{project.summary}</p>
-          <div className="detail-actions">
-            {project.liveUrl && (
-              <a href={project.liveUrl} className="primary-link">
-                Live Site <ExternalLinkIcon />
+          <dl className="project-facts mt-6" aria-label="Project facts">
+            {details.map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          {project.stack?.length > 0 && (
+            <div className="mt-6">
+              <h2 className="meta mb-3">Technology</h2>
+              <TagList tags={project.stack} />
+            </div>
+          )}
+          {project.liveUrl && (
+            <div className="detail-actions">
+              <a href={project.liveUrl} className="primary-link" target="_blank" rel="noopener noreferrer">
+                Live Website <ExternalLinkIcon />
               </a>
-            )}
-            {project.repositoryUrl && (
-              <a href={project.repositoryUrl} className="secondary-link">
-                <GitBranch size={18} aria-hidden="true" /> Source Code
-              </a>
-            )}
-          </div>
+            </div>
+          )}
         </header>
 
         <ImageWithFallback
@@ -78,63 +86,18 @@ function ProjectDetailPage() {
           loading="eager"
         />
 
-        <section className="detail-section">
-          <div>
-            <h2>Project Overview</h2>
-            {project.description?.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-          <aside className="project-facts" aria-label="Project facts">
-            {details.map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value || 'TBD'}</dd>
-              </div>
-            ))}
-          </aside>
-        </section>
-
-        <section className="detail-section single">
-          <h2>Technology</h2>
-          <TagList tags={project.stack} />
-        </section>
-
-        <section className="detail-section">
-          <div>
-            <h2>Key Highlights</h2>
-            <ul className="detail-list">
-              {(project.highlights?.length ? project.highlights : ['No highlights recorded for this project.']).map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2>Challenges and Solutions</h2>
-            {(project.challenges?.length ? project.challenges : [{ title: 'More details soon', description: 'This section is ready for project notes.' }]).map(
-              (challenge) => (
-                <article className="challenge" key={challenge.title}>
-                  <h3>{challenge.title}</h3>
-                  <p>{challenge.description}</p>
-                </article>
-              ),
-            )}
-          </div>
-        </section>
+        <ProjectDetailSection title="Overview" paragraphs={project.description} />
+        <ProjectDetailSection title="What I Worked On" items={project.responsibilities} />
+        <ProjectDetailSection title="Implementation Highlights" items={project.highlights} />
+        <ProjectDetailSection title="Challenge" paragraphs={project.challenge} />
+        <ProjectDetailSection title="Approach" paragraphs={project.approach} />
 
         <section className="detail-section single">
           <h2>Screenshot Gallery</h2>
           <ProjectGallery screenshots={project.screenshots} />
         </section>
 
-        <section className="detail-section single">
-          <h2>Outcome</h2>
-          <ul className="detail-list">
-            {(project.outcome?.length ? project.outcome : ['No outcome details recorded for this project.']).map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
+        <ProjectDetailSection title="Outcome" items={project.outcome} />
 
         <ProjectNavigation previous={previous} next={next} />
         <Footer />

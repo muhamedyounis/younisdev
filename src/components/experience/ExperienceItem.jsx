@@ -21,7 +21,7 @@ function ExperienceItem({ experience }) {
 
   if (experience.url) {
     return (
-      <a className="experience-item group" href={experience.url}>
+      <a className="experience-item group" href={experience.url} target="_blank" rel="noopener noreferrer">
         {content}
       </a>
     );

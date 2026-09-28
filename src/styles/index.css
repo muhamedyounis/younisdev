@@ -477,6 +477,9 @@ button {
 }
 
 .small-project {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   border: 1px solid var(--border);
   border-radius: 0.5rem;
   background: var(--surface);
@@ -485,6 +488,24 @@ button {
     background 180ms ease,
     border-color 180ms ease,
     transform 180ms ease;
+}
+
+.project-card-summary {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.detail-hero h1,
+.group-title,
+.contact-card a,
+.project-nav-links span {
+  overflow-wrap: anywhere;
+}
+
+.inline-icon {
+  flex-shrink: 0;
 }
 
 .small-project:hover {

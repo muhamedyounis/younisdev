@@ -1,11 +1,11 @@
 export const experiences = [
   {
-    period: '2022 - PRESENT',
+    period: '2022 – Present',
     role: 'Frontend Web Developer',
     company: 'Kinetics',
     description:
-      'Build and maintain responsive websites and front-end interfaces, implement web layouts and UI with modern frontend tools and WordPress, integrate APIs, troubleshoot front-end issues, and improve usability across screen sizes.',
-    technologies: ['HTML', 'CSS', 'JavaScript', 'React', 'WordPress', 'Responsive Design'],
+      'Build and maintain responsive websites across multiple client projects, working extensively with WordPress, Elementor, and WooCommerce. Implement frontend and UI requirements, customize layouts and frontend functionality with HTML, CSS, and JavaScript, and troubleshoot production website issues.',
+    technologies: ['WordPress', 'Elementor', 'WooCommerce', 'HTML', 'CSS', 'JavaScript'],
   },
   {
     period: 'PROJECT PORTFOLIO',
@@ -13,6 +13,6 @@ export const experiences = [
     company: 'Client Websites & E-commerce',
     description:
       'Delivered education, corporate, event, real-estate, and e-commerce websites, with particular strength in WordPress, WooCommerce, responsive UI, and practical content management.',
-    technologies: ['WordPress', 'WooCommerce', 'Tailwind CSS', 'Bootstrap', 'REST APIs', 'Git & GitHub'],
+    technologies: ['WordPress', 'WooCommerce', 'Responsive Web Development'],
   },
 ];

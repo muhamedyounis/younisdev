@@ -5,9 +5,9 @@ function Footer() {
   return (
     <footer className="site-footer">
       <p>
-        Designed and built with React. © {new Date().getFullYear()} {profile.name}.
+        © {new Date().getFullYear()} {profile.name}. Frontend Web Developer.
       </p>
-      <div className="mt-6 lg:hidden">
+      <div className="mt-6">
         <SocialLinks links={profile.socialLinks} compact />
       </div>
     </footer>

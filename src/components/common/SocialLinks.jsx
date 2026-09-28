@@ -1,7 +1,6 @@
-import { BriefcaseBusiness, GitBranch, Mail } from 'lucide-react';
+import { BriefcaseBusiness, Mail } from 'lucide-react';
 
 const icons = {
-  github: GitBranch,
   linkedin: BriefcaseBusiness,
   mail: Mail,
 };
@@ -20,7 +19,7 @@ function SocialLinks({ links = [], compact = false }) {
               href={link.url}
               aria-label={link.name}
               target={isExternal ? '_blank' : undefined}
-              rel={isExternal ? 'noreferrer' : undefined}
+              rel={isExternal ? 'noopener noreferrer' : undefined}
               className="social-link"
             >
               <Icon size={22} aria-hidden="true" />

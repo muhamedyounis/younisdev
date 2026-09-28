@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { experiences } from '../data/experience.js';
-import { navItems, profile } from '../data/profile.js';
+import { about, navItems, profile, skillGroups } from '../data/profile.js';
+import TagList from '../components/common/TagList.jsx';
 import { projects } from '../data/projects.js';
 import { useActiveSection } from '../hooks/useActiveSection.js';
 import SectionHeading from '../components/common/SectionHeading.jsx';
@@ -15,7 +16,10 @@ import ProjectGrid from '../components/projects/ProjectGrid.jsx';
 
 function HomePage() {
   const activeSection = useActiveSection(navItems.map((item) => item.id));
-  const featured = projects.filter((project) => project.featured).slice(0, 4);
+  const featured = projects
+    .filter((project) => project.featured)
+    .sort((a, b) => Number(b.stack.includes('WooCommerce')) - Number(a.stack.includes('WooCommerce')))
+    .slice(0, 4);
   const additional = projects.filter((project) => !project.featured).slice(0, 4);
 
   return (
@@ -28,17 +32,15 @@ function HomePage() {
           <section id="about" className="section-block scroll-mt-28" aria-labelledby="about-heading">
             <SectionHeading id="about-heading" subtle>About</SectionHeading>
             <div className="about-copy">
-              <p>Hi, I&apos;m Mohamed — a frontend web developer based in Cairo, Egypt.</p>
-              <p>
-                I create polished, responsive websites that help organizations present their work clearly
-                and give visitors a smooth path to take action. My strongest experience is with
-                <strong> WordPress and WooCommerce</strong>, alongside modern frontend development with
-                JavaScript and React.
-              </p>
-              <p>
-                I care about the details that make a site feel trustworthy: clear content hierarchy,
-                reliable responsive behavior, accessible interactions, and fast-loading pages.
-              </p>
+              {about.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+            <div className="mt-8 space-y-5" aria-label="Skills">
+              {skillGroups.map(group => (
+                <div key={group.title}>
+                  <h3 className="text-sm font-semibold text-primary">{group.title}</h3>
+                  <TagList tags={group.items} className="mt-3" />
+                </div>
+              ))}
             </div>
           </section>
 
@@ -69,7 +71,8 @@ function HomePage() {
               <p className="meta">Have a project or opportunity?</p>
               <h2>Let&apos;s build something useful.</h2>
               <p className="text-secondary">
-                I&apos;m available for frontend development, WordPress builds, WooCommerce stores, and website improvements.
+                I&apos;m open to frontend web development and WordPress / WooCommerce opportunities in Egypt,
+                Saudi Arabia, the UAE, and international or remote teams.
               </p>
               <a className="primary-link mt-6 inline-flex" href={`mailto:${profile.email}`}>
                 {profile.email} <ExternalLinkIcon />

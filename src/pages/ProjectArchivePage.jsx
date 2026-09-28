@@ -16,7 +16,7 @@ function ProjectArchivePage() {
 
   return (
     <>
-      <PageTitle title="Projects" />
+      <PageTitle title="Projects" description="Website and frontend implementation work by Mohamed Younis, including WordPress sites, WooCommerce stores, landing pages, and dashboard interfaces." />
       <main id="main-content" className="page-shell archive-page">
         <Link to="/#projects" className="back-link">
           <ArrowLeft size={18} aria-hidden="true" /> Back to home
@@ -25,8 +25,8 @@ function ProjectArchivePage() {
           <p className="meta">{projects.length} projects</p>
           <h1>Project Archive</h1>
           <p>
-            A selection of websites, online stores, dashboards, and digital experiences I have built
-            across education, commerce, construction, technology, and professional services.
+            Website and frontend implementation work across education, e-commerce, real estate,
+            industrial services, technology, and events.
           </p>
         </header>
         <div className="filter-bar" aria-label="Filter projects by category">

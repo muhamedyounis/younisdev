@@ -1,10 +1,17 @@
 import { useEffect } from 'react';
-import { profile } from '../../data/profile.js';
+import { seo } from '../../data/profile.js';
 
-function PageTitle({ title }) {
+function PageTitle({ title, description = seo.description }) {
   useEffect(() => {
-    document.title = title ? `${title} - ${profile.name}` : `${profile.name} - ${profile.role}`;
-  }, [title]);
+    const pageTitle = title ? `${title} | ${seo.title}` : seo.title;
+    document.title = pageTitle;
+    for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+      document.querySelector(selector)?.setAttribute('content', pageTitle);
+    }
+    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+      document.querySelector(selector)?.setAttribute('content', description);
+    }
+  }, [title, description]);
 
   return null;
 }
